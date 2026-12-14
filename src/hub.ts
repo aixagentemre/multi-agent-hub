@@ -4,7 +4,7 @@ import { basename, join, resolve } from "node:path";
 import { EventEmitter } from "node:events";
 import { db, save, DATA_DIR, type Project, type Thread } from "./store.js";
 import { getProvider, type HubEvent } from "./providers/index.js";
-import { addWorktree, cloneRepo, diffStat, githubUrl } from "./git.js";
+import { addWorktree, cloneRepo, commitAll, diffStat, fullDiff, githubUrl, openPr, pushBranch } from "./git.js";
 
 export const bus = new EventEmitter();
 const running = new Map<string, AbortController>();
@@ -94,3 +94,24 @@ export const snapshot = () => ({
   threads: db().threads.map(({ log, ...rest }) => rest),
 });
 export const getThread = (id: string) => db().threads.find((t) => t.id === id);
+
+export const getDiff = (id: string) => fullDiff(mustThread(id).worktree);
+
+function mustThread(id: string) {
+  const t = getThread(id);
+  if (!t) throw new Error("Thread nicht gefunden");
+  return t;
+}
+
+/** Commit, Push und PR-Link in einem Schritt. */
+export async function shipThread(id: string, message: string) {
+  const t = mustThread(id);
+  if (t.status === "running") throw new Error("Thread läuft noch");
+  const project = db().projects.find((p) => p.id === t.projectId)!;
+  const sha = await commitAll(t.worktree, message);
+  push(t, { type: "raw", data: { commit: sha, message } });
+  await pushBranch(t.worktree, t.branch);
+  const pr = await openPr(t.worktree, t.branch, message, project.remote);
+  push(t, { type: "raw", data: { pr } });
+  return pr;
+}

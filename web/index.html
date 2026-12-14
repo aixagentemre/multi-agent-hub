@@ -13,12 +13,16 @@
   <div id="projects"></div>
 </aside>
 <main>
-  <header id="head"><span id="title">Wähle links einen Thread</span><button id="stop" hidden>Stopp</button></header>
+  <header id="head"><span id="title">Wähle links einen Thread</span><span><button id="diffBtn" hidden>Änderungen</button> <button id="stop" hidden>Stopp</button></span></header>
   <div id="log"></div>
   <form id="prompt" hidden>
     <textarea id="text" rows="2" placeholder="Aufgabe für den Agent… (Enter = senden, Shift+Enter = Zeile)"></textarea>
     <button>Senden</button>
   </form>
+  <div id="diffPanel" hidden>
+    <pre id="diffText"></pre>
+    <form id="ship"><input id="msg" placeholder="Commit-Nachricht / PR-Titel" required><button>Commit + Push + PR</button><button type="button" id="closeDiff">Schließen</button></form>
+  </div>
   <div id="err"></div>
 </main>
 <script src="app.js"></script>

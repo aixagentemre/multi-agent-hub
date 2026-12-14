@@ -20,7 +20,7 @@ const repo = join(tmp, "repo");
 execFileSync("git", ["init", "-q", repo]);
 execFileSync("git", ["-C", repo, "-c", "user.email=a@b.c", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "init"]);
 
-const { addProject, createThread, sendTurn, bus, getThread } = await import("../src/hub.js");
+const { addProject, createThread, sendTurn, bus, getThread, getDiff } = await import("../src/hub.js");
 const p = await addProject(repo);
 const t = await createThread(p.id, "claude", "auto-edit", "test");
 const types: string[] = [];
@@ -30,6 +30,8 @@ await new Promise<void>((r) => { const i = setInterval(() => getThread(t.id)!.st
 const th = getThread(t.id)!;
 const ok = types.includes("text") && types.includes("tool") && types.includes("done") && th.resumeId === "s-1";
 console.log({ types, resumeId: th.resumeId, branch: th.branch });
+const diff = await getDiff(t.id);
+if (!diff.includes("from-agent.txt")) { console.error("FAIL diff"); process.exit(1); }
 if (!ok) { console.error("FAIL"); process.exit(1); }
 console.log("OK");
 process.exit(0);

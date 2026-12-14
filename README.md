@@ -29,8 +29,12 @@ Modi: *Nur lesen* (supervised), *Auto-Edit* (Dateiänderungen erlaubt), *Voll* (
 - `src/index.ts` – HTTP + WebSocket. `web/` – statische UI ohne Build-Schritt.
 - `npm test` – Smoke-Test mit Fake-Agent.
 
+## Änderungen übernehmen
+
+„Änderungen“ zeigt den Diff des Threads, „Commit + Push + PR“ committet im Worktree, pusht den Branch und öffnet per `gh` einen PR (ohne `gh` kommt der Compare-Link).
+
 ## Bekannte Lücken (nächste Schritte)
 
 - Keine interaktiven Freigaben im Browser (die CLIs laufen im Headless-Modus).
 - Codex-Event-Format ist je nach Version unterschiedlich; unbekannte Events erscheinen als Rohdaten.
-- Kein Diff-Viewer, kein Commit/PR-Button, kein Remote-Zugriff über Tunnel.
+- Remote-Zugriff nur über selbst eingerichteten Tunnel (z. B. Tailscale/Cloudflare Tunnel); bei `HOST=0.0.0.0` ist ein Token Pflicht.

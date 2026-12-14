@@ -11,6 +11,8 @@ ws.onmessage = (ev) => {
   else if (m.type === "thread") { cur = m.thread; $("log").innerHTML = ""; cur.log.forEach(addEntry); renderHead(); }
   else if (m.type === "selected") send({ type: "openThread", threadId: m.threadId });
   else if (m.type === "event" && cur && m.threadId === cur.id) { cur.log.push(m.event); addEntry(m.event); }
+  else if (m.type === "diff") { $("diffText").textContent = m.diff || "Keine Änderungen."; $("diffText").innerHTML = colorDiff($("diffText").textContent); $("diffPanel").hidden = false; }
+  else if (m.type === "shipped") { $("diffPanel").hidden = true; const a = el("a", "msg text", "PR / Compare: " + m.pr); a.href = m.pr; a.target = "_blank"; $("log").append(a); }
   else if (m.type === "error") { $("err").textContent = m.text; setTimeout(() => ($("err").textContent = ""), 6000); }
 };
 
@@ -40,6 +42,7 @@ function renderHead() {
   const t = cur && st.threads.find((x) => x.id === cur.id);
   $("title").textContent = t ? `${t.title} · ${t.branch}` : "Wähle links einen Thread";
   $("prompt").hidden = !t;
+  $("diffBtn").hidden = !t;
   $("stop").hidden = !t || t.status !== "running";
   $("text").disabled = !!t && t.status === "running";
 }
@@ -62,3 +65,14 @@ $("addProject").onsubmit = (e) => { e.preventDefault(); send({ type: "addProject
 $("prompt").onsubmit = (e) => { e.preventDefault(); const v = $("text").value.trim(); if (!v || !cur) return; send({ type: "send", threadId: cur.id, prompt: v }); $("text").value = ""; };
 $("text").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("prompt").requestSubmit(); } };
 $("stop").onclick = () => cur && send({ type: "interrupt", threadId: cur.id });
+
+function colorDiff(t) {
+  const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  return t.split("\n").map((l) => {
+    const c = l.startsWith("+") && !l.startsWith("+++") ? "#3fb950" : l.startsWith("-") && !l.startsWith("---") ? "#ff6b6b" : l.startsWith("@@") ? "#58a6ff" : "";
+    return c ? `<span style="color:${c}">${esc(l)}</span>` : esc(l);
+  }).join("\n");
+}
+$("diffBtn").onclick = () => cur && send({ type: "diff", threadId: cur.id });
+$("closeDiff").onclick = () => ($("diffPanel").hidden = true);
+$("ship").onsubmit = (e) => { e.preventDefault(); cur && send({ type: "ship", threadId: cur.id, message: $("msg").value.trim() }); };

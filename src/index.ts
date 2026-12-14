@@ -2,12 +2,15 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { WebSocketServer, type WebSocket } from "ws";
-import { addProject, bus, createThread, getThread, interrupt, sendTurn, snapshot } from "./hub.js";
+import { randomBytes } from "node:crypto";
+import { addProject, bus, createThread, getDiff, getThread, interrupt, sendTurn, shipThread, snapshot } from "./hub.js";
 import { listProviders } from "./providers/index.js";
 
 const PORT = Number(process.env.PORT || 4317);
 const HOST = process.env.HOST || "127.0.0.1"; // bewusst nur lokal; für Remote-Zugriff Tunnel + Token nutzen
-const TOKEN = process.env.HUB_TOKEN; // optional
+const LOCAL = ["127.0.0.1", "localhost", "::1"].includes(HOST);
+// Nicht-lokal gebunden => Token ist Pflicht (wird sonst zufällig erzeugt).
+const TOKEN = process.env.HUB_TOKEN || (LOCAL ? undefined : randomBytes(16).toString("hex"));
 const WEB = join(process.cwd(), "web");
 const MIME: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 
@@ -54,6 +57,12 @@ wss.on("connection", (ws, req) => {
         }
         case "send": sendTurn(m.threadId, m.prompt); break;
         case "interrupt": interrupt(m.threadId); break;
+        case "diff": send(ws, { type: "diff", threadId: m.threadId, diff: await getDiff(m.threadId) }); break;
+        case "ship": {
+          const pr = await shipThread(m.threadId, m.message || "Änderungen vom Agent Hub");
+          send(ws, { type: "shipped", threadId: m.threadId, pr });
+          break;
+        }
       }
     } catch (e) {
       send(ws, { type: "error", text: e instanceof Error ? e.message : String(e) });
@@ -61,4 +70,7 @@ wss.on("connection", (ws, req) => {
   });
 });
 
-server.listen(PORT, HOST, () => console.log(`Multi-Agent-Hub läuft auf http://${HOST}:${PORT}`));
+server.listen(PORT, HOST, () => {
+  console.log(`Multi-Agent-Hub läuft auf http://${HOST}:${PORT}`);
+  if (TOKEN) console.log(`Token-Zugriff: http://<deine-ip-oder-tunnel>:${PORT}/?token=${TOKEN}`);
+});
