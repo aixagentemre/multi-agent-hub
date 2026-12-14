@@ -1,8 +1,8 @@
 import { runLines } from "./spawn.js";
 import type { ProviderAdapter } from "./types.js";
 
+// "supervised" bekommt bewusst kein --permission-mode (CLI-Standard; Modusnamen ändern sich zwischen Versionen).
 const PERMISSION: Record<string, string> = {
-  supervised: "default",
   "auto-edit": "acceptEdits",
   "full-access": "bypassPermissions",
 };
@@ -11,7 +11,9 @@ export const claudeAdapter: ProviderAdapter = {
   id: "claude",
   label: "Claude Code",
   async runTurn(req, onEvent, signal) {
-    const args = ["-p", req.prompt, "--output-format", "stream-json", "--verbose", "--permission-mode", PERMISSION[req.mode]];
+    const args = ["-p", req.prompt, "--output-format", "stream-json", "--verbose"];
+    if (PERMISSION[req.mode]) args.push("--permission-mode", PERMISSION[req.mode]);
+    if (req.approvalMcpConfig && req.mode === "supervised") args.push("--mcp-config", req.approvalMcpConfig, "--permission-prompt-tool", "mcp__hub__approve");
     if (req.resumeId) args.push("--resume", req.resumeId);
     let sessionId = req.resumeId;
     let ok = true;

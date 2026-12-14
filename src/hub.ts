@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { basename, join, resolve } from "node:path";
 import { EventEmitter } from "node:events";
 import { db, save, DATA_DIR, type Project, type Thread } from "./store.js";
@@ -7,6 +9,9 @@ import { getProvider, type HubEvent } from "./providers/index.js";
 import { addWorktree, cloneRepo, commitAll, diffStat, fullDiff, githubUrl, openPr, pushBranch } from "./git.js";
 
 export const bus = new EventEmitter();
+export const config = { url: "" }; // wird von index.ts gesetzt
+export const INTERNAL_SECRET = randomBytes(24).toString("hex");
+const pending = new Map<string, { threadId: string; resolve: (allow: boolean) => void }>();
 const running = new Map<string, AbortController>();
 
 function push(t: Thread, e: HubEvent & { role?: "user" }) {
@@ -67,7 +72,7 @@ export function sendTurn(threadId: string, prompt: string) {
   push(t, { type: "text", text: prompt, role: "user" });
   emitState();
   adapter
-    .runTurn({ prompt, cwd: t.worktree, resumeId: t.resumeId, mode: t.mode }, (e) => {
+    .runTurn({ prompt, cwd: t.worktree, resumeId: t.resumeId, mode: t.mode, approvalMcpConfig: t.provider === "claude" && t.mode === "supervised" && config.url ? writeApprovalConfig(t.id) : undefined }, (e) => {
       if (e.type === "done") {
         if (e.sessionId) t.resumeId = e.sessionId;
         return;
@@ -77,6 +82,7 @@ export function sendTurn(threadId: string, prompt: string) {
     .catch((err) => push(t, { type: "error", text: String(err) }))
     .finally(async () => {
       running.delete(t.id);
+      denyAllPending(t.id);
       t.status = "idle";
       const changes = await diffStat(t.worktree).catch(() => "");
       push(t, { type: "done", ok: true });
@@ -86,6 +92,7 @@ export function sendTurn(threadId: string, prompt: string) {
 }
 
 export function interrupt(threadId: string) {
+  denyAllPending(threadId);
   running.get(threadId)?.abort();
 }
 
@@ -114,4 +121,38 @@ export async function shipThread(id: string, message: string) {
   const pr = await openPr(t.worktree, t.branch, message, project.remote);
   push(t, { type: "raw", data: { pr } });
   return pr;
+}
+
+/** Legt eine Freigabe-Anfrage an. Der Promise wird durch resolveApproval (Browser) oder Abbruch aufgelöst. */
+export function requestApproval(threadId: string, tool: string, input: unknown) {
+  const t = mustThread(threadId);
+  const id = randomUUID();
+  const promise = new Promise<boolean>((resolve) => pending.set(id, { threadId, resolve }));
+  push(t, { type: "approval", id, tool, input });
+  return { id, promise };
+}
+
+export function resolveApproval(id: string, allow: boolean) {
+  const p = pending.get(id);
+  if (!p) return;
+  pending.delete(id);
+  p.resolve(allow);
+  push(mustThread(p.threadId), { type: "approval_done", id, allow });
+}
+
+function denyAllPending(threadId: string) {
+  for (const [id, p] of [...pending]) if (p.threadId === threadId) resolveApproval(id, false);
+}
+
+function writeApprovalConfig(threadId: string) {
+  const dir = join(DATA_DIR, "mcp");
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `${threadId}.json`);
+  const script = fileURLToPath(new URL("./mcp-approve.ts", import.meta.url));
+  writeFileSync(file, JSON.stringify({ mcpServers: { hub: {
+    command: process.execPath,
+    args: ["--import", "tsx", script],
+    env: { HUB_APPROVE_URL: config.url, HUB_SECRET: INTERNAL_SECRET, HUB_THREAD: threadId },
+  } } }, null, 2));
+  return file;
 }

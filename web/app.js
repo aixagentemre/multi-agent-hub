@@ -31,7 +31,7 @@ function renderSide() {
     }
     const n = el("div", "new");
     const sel = el("select"); st.providers.forEach((pr) => sel.append(new Option(pr.label, pr.id)));
-    const mode = el("select"); [["auto-edit", "Auto-Edit"], ["supervised", "Nur lesen"], ["full-access", "Voll"]].forEach(([v, l]) => mode.append(new Option(l, v)));
+    const mode = el("select"); [["auto-edit", "Auto-Edit"], ["supervised", "Fragen"], ["full-access", "Voll"]].forEach(([v, l]) => mode.append(new Option(l, v)));
     const b = el("button", "", "+ Thread");
     b.onclick = () => send({ type: "createThread", projectId: p.id, provider: sel.value, mode: mode.value });
     n.append(sel, mode, b); d.append(n); box.append(d);
@@ -50,6 +50,23 @@ function renderHead() {
 function addEntry(e) {
   const log = $("log");
   let n;
+  if (e.type === "approval") {
+    n = el("div", "msg approval"); n.id = "ap-" + e.id;
+    n.append(el("div", "", `Freigabe nötig: ${e.tool}`), el("pre", "", JSON.stringify(e.input ?? "", null, 2).slice(0, 800)));
+    const done = cur && cur.log.some((x) => x.type === "approval_done" && x.id === e.id);
+    if (!done) {
+      const yes = el("button", "", "Erlauben"), no = el("button", "no", "Ablehnen");
+      yes.onclick = () => send({ type: "approve", id: e.id, allow: true });
+      no.onclick = () => send({ type: "approve", id: e.id, allow: false });
+      n.append(yes, " ", no);
+    } else n.append(el("small", "", "bereits entschieden"));
+    log.append(n); log.scrollTop = log.scrollHeight; return;
+  }
+  if (e.type === "approval_done") {
+    const a = document.getElementById("ap-" + e.id);
+    if (a) { a.querySelectorAll("button").forEach((b) => b.remove()); a.append(el("small", "", e.allow ? "✓ erlaubt" : "✗ abgelehnt")); }
+    return;
+  }
   if (e.type === "text") n = el("div", "msg " + (e.role === "user" ? "user" : "text"), e.text);
   else if (e.type === "tool") n = el("div", "msg tool", `▸ ${e.name} ${typeof e.input === "string" ? e.input : JSON.stringify(e.input ?? "").slice(0, 300)}`);
   else if (e.type === "tool_result") n = el("div", "msg res", e.text.slice(0, 600));

@@ -20,7 +20,7 @@ Optional: `PORT`, `HOST`, `HUB_TOKEN` (dann `?token=…` an die URL), `HUB_DATA`
 2. Pro Projekt Agent + Modus wählen, **+ Thread**.
 3. Aufgabe eingeben. Parallele Threads laufen unabhängig voneinander.
 
-Modi: *Nur lesen* (supervised), *Auto-Edit* (Dateiänderungen erlaubt), *Voll* (keine Rückfragen – nur in Wegwerf-Worktrees nutzen).
+Modi: *Fragen* (supervised; bei Claude Code erscheinen Freigaben als Karte im Browser mit Erlauben/Ablehnen, bei Codex nur Lesezugriff), *Auto-Edit* (Dateiänderungen erlaubt), *Voll* (keine Rückfragen – nur in Wegwerf-Worktrees nutzen).
 
 ## Aufbau
 
@@ -35,6 +35,6 @@ Modi: *Nur lesen* (supervised), *Auto-Edit* (Dateiänderungen erlaubt), *Voll* (
 
 ## Bekannte Lücken (nächste Schritte)
 
-- Keine interaktiven Freigaben im Browser (die CLIs laufen im Headless-Modus).
+- Browser-Freigaben gibt es nur für Claude Code (über `--permission-prompt-tool` + `src/mcp-approve.ts`); Codex läuft im Modus „Fragen“ read-only.
 - Codex-Event-Format ist je nach Version unterschiedlich; unbekannte Events erscheinen als Rohdaten.
 - Remote-Zugriff nur über selbst eingerichteten Tunnel (z. B. Tailscale/Cloudflare Tunnel); bei `HOST=0.0.0.0` ist ein Token Pflicht.
