@@ -1,40 +1,23 @@
-# multi-agent-hub
+# Multi-Agent Hub
 
-Steuerzentrale für mehrere Coding-Agents (Claude Code, Codex, …) – ähnlich wie T3 Code.
-Ein Node-Server startet die Agent-CLIs, streamt ihre Events per WebSocket in eine Web-UI.
-Jeder Thread arbeitet in einem eigenen Git-Worktree auf einem eigenen Branch (`hub/<agent>-<id>`).
+Steuerzentrale für Coding-Agents (Claude Code, Codex, Cursor, OpenCode, …) mit Web-, Desktop- und Mobile-Client.
+
+> **Inoffizieller Fork.** Basiert auf dem Quellcode von [T3 Code](https://github.com/pingdotgg/t3code) (MIT-Lizenz, © 2026 T3 Tools Inc.).
+> Dieses Projekt ist nicht mit T3 Tools, Inc. verbunden, wird nicht von ihr unterstützt oder betrieben.
+> Name, Wortmarke, Logos und Icons von T3 Code sind nicht enthalten, siehe [TRADEMARK.md](./TRADEMARK.md).
 
 ## Start
 
 ```bash
-npm install
-npm start          # http://127.0.0.1:4317
+corepack enable && pnpm install
+pnpm dev            # Server + Web
 ```
 
-Voraussetzung: die Agents sind installiert und angemeldet (`claude`, `codex`).
-Optional: `PORT`, `HOST`, `HUB_TOKEN` (dann `?token=…` an die URL), `HUB_DATA`, `CLAUDE_BIN`, `CODEX_BIN`.
+Voraussetzung: die Agents sind auf dem Rechner installiert und angemeldet (`claude auth login`, `codex login`).
+Weitere Hinweise: [AGENTS.md](./AGENTS.md) und `docs/`.
 
-## Benutzung
+## Stand
 
-1. Oben links ein Projekt hinzufügen: `owner/repo`, GitHub-URL oder lokaler Pfad (GitHub-Repos werden nach `data/repos` geklont).
-2. Pro Projekt Agent + Modus wählen, **+ Thread**.
-3. Aufgabe eingeben. Parallele Threads laufen unabhängig voneinander.
-
-Modi: *Fragen* (supervised; bei Claude Code erscheinen Freigaben als Karte im Browser mit Erlauben/Ablehnen, bei Codex nur Lesezugriff), *Auto-Edit* (Dateiänderungen erlaubt), *Voll* (keine Rückfragen – nur in Wegwerf-Worktrees nutzen).
-
-## Aufbau
-
-- `src/providers/` – ein Adapter pro Agent (`claude.ts`, `codex.ts`), gemeinsames Event-Format in `types.ts`. Neuer Agent = neue Datei + `registerProvider`.
-- `src/hub.ts` – Projekte, Threads, Worktrees, Turn-Ablauf.
-- `src/index.ts` – HTTP + WebSocket. `web/` – statische UI ohne Build-Schritt.
-- `npm test` – Smoke-Test mit Fake-Agent.
-
-## Änderungen übernehmen
-
-„Änderungen“ zeigt den Diff des Threads, „Commit + Push + PR“ committet im Worktree, pusht den Branch und öffnet per `gh` einen PR (ohne `gh` kommt der Compare-Link).
-
-## Bekannte Lücken (nächste Schritte)
-
-- Browser-Freigaben gibt es nur für Claude Code (über `--permission-prompt-tool` + `src/mcp-approve.ts`); Codex läuft im Modus „Fragen“ read-only.
-- Codex-Event-Format ist je nach Version unterschiedlich; unbekannte Events erscheinen als Rohdaten.
-- Remote-Zugriff nur über selbst eingerichteten Tunnel (z. B. Tailscale/Cloudflare Tunnel); bei `HOST=0.0.0.0` ist ein Token Pflicht.
+- `main` / `t3-base`: Import von T3 Code (Upstream-Commit `42820e3`), Branding-Texte auf „Agent Hub“ umgestellt, T3-Icons/Logos entfernt.
+- Der erste eigene Prototyp (Node-Server + schlanke UI) liegt im Branch `feat/mvp`.
+- Offen: eigene App-Icons und Namen für Desktop/Mobile, Paketnamen (`@t3tools/*`, CLI `t3`) umbenennen, Hub-Features.
