@@ -1,11 +1,11 @@
-import { ManagedRelay } from "@t3tools/client-runtime/relay";
-import { createRuntimeCommand, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { ManagedRelay } from "@agenthub/client-runtime/relay";
+import { createRuntimeCommand, runAtomCommand } from "@agenthub/client-runtime/state/runtime";
+import type { EnvironmentId } from "@agenthub/contracts";
 import type {
   RelayAgentActivitySnapshotResponse,
   RelayDeviceRegistrationRequest,
   RelayLiveActivityRegistrationRequest,
-} from "@t3tools/contracts/relay";
+} from "@agenthub/contracts/relay";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";

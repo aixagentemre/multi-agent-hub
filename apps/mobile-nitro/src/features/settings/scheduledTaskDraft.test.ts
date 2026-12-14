@@ -9,7 +9,7 @@ import {
   ScheduledTaskId,
   type ServerConfig,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 
 import {
   changeDraftProject,

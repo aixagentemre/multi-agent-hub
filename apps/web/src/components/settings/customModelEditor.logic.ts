@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
-} from "@t3tools/contracts";
-import { type CustomModelDefinition, createModelCapabilities } from "@t3tools/shared/model";
+} from "@agenthub/contracts";
+import { type CustomModelDefinition, createModelCapabilities } from "@agenthub/shared/model";
 import { mFallback, msg, type M, type Msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

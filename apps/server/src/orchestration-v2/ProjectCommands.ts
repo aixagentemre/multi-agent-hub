@@ -9,8 +9,8 @@ import {
   type ProjectTrackedFolder,
   SCRIPT_RUN_COMMAND_PATTERN,
   type ThreadEnvMode,
-} from "@t3tools/contracts";
-import { countProjectMonogramGraphemes } from "@t3tools/shared/projectMonogram";
+} from "@agenthub/contracts";
+import { countProjectMonogramGraphemes } from "@agenthub/shared/projectMonogram";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

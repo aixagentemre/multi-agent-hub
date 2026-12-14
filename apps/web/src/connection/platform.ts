@@ -3,7 +3,7 @@ import {
   ClientCapabilities,
   PlatformConnectionSource,
   Persistence,
-} from "@t3tools/client-runtime/platform";
+} from "@agenthub/client-runtime/platform";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
@@ -19,11 +19,11 @@ import {
   PrimaryConnectionTarget,
   sshTargetKey,
   Wakeups,
-} from "@t3tools/client-runtime/connection";
-import { bootstrapRemoteBearerSession } from "@t3tools/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client-runtime/environment";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
-import { clearIssueCommentDraftsEnvironment } from "@t3tools/client-runtime/state/issues";
+} from "@agenthub/client-runtime/connection";
+import { bootstrapRemoteBearerSession } from "@agenthub/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@agenthub/client-runtime/environment";
+import { managedRelayAccountChanges, managedRelaySessionAtom } from "@agenthub/client-runtime/relay";
+import { clearIssueCommentDraftsEnvironment } from "@agenthub/client-runtime/state/issues";
 import {
   AuthStandardClientScopes,
   type DesktopBridge,
@@ -32,7 +32,7 @@ import {
   type DesktopSshEnvironmentTarget,
   type EnvironmentId,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -2,8 +2,8 @@ import {
   VoiceTranscriptionError,
   throwIfVoiceTranscriptionAborted,
   type VoiceTranscriber,
-} from "@t3tools/client-runtime/voice-input";
-import type { SpeechPcm } from "@t3tools/shared/speech";
+} from "@agenthub/client-runtime/voice-input";
+import type { SpeechPcm } from "@agenthub/shared/speech";
 import { msg } from "gt-i18n";
 
 import { m } from "../../i18n/messages.ts";

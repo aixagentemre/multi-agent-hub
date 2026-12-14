@@ -1,9 +1,9 @@
 import { ActiveNewTaskContext } from "../../state/active-new-task";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { orderPinnedEnvironmentsFirst } from "@agenthub/client-runtime/state/presentation";
+import { errorDisplayMessage } from "@agenthub/client-runtime/errors";
 import { msg, useMessages } from "gt-react-native";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
-import { normalizeSelectionOptions, trimMessageText } from "@t3tools/shared/model";
+import { resolveNewThreadModelSelection } from "@agenthub/shared/usageLimits";
+import { normalizeSelectionOptions, trimMessageText } from "@agenthub/shared/model";
 import { subscribeAppActive } from "../../lib/appState";
 import { useNowMinuteMs } from "../../lib/clock";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -16,16 +16,16 @@ import type {
   ProviderOptionSelection,
   RuntimeMode,
   ServerProvider,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
   MessageId,
   repositoryGroupingKeyOf,
   ThreadId,
-} from "@t3tools/contracts";
-import { threadContextsOutsideEnvironment } from "@t3tools/shared/composerContextReferences";
-import { isTriagePrompt, replaceTriagePlaybookLink } from "@t3tools/shared/triagePrompt";
+} from "@agenthub/contracts";
+import { threadContextsOutsideEnvironment } from "@agenthub/shared/composerContextReferences";
+import { isTriagePrompt, replaceTriagePlaybookLink } from "@agenthub/shared/triagePrompt";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 
@@ -78,13 +78,13 @@ import {
   useRemoteConnectionStatus,
   useSavedRemoteConnections,
 } from "../../state/use-remote-environment-registry";
-import { availableScratchWorkspaceRoot } from "@t3tools/client-runtime/operations/projects";
+import { availableScratchWorkspaceRoot } from "@agenthub/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { readRefExists, type VcsRef } from "@t3tools/client-runtime/state/vcs";
+} from "@agenthub/client-runtime/state/runtime";
+import { EnvironmentProject } from "@agenthub/client-runtime/state/shell";
+import { readRefExists, type VcsRef } from "@agenthub/client-runtime/state/vcs";
 import {
   buildHomeProjectScopes,
   sortHomeProjectScopes,
@@ -121,7 +121,7 @@ import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
   type WorktreeRepositorySelection,
-} from "@t3tools/client-runtime/state/thread-repositories";
+} from "@agenthub/client-runtime/state/thread-repositories";
 import { useConnectionsReady, useWorkspaceEnvironments } from "../../state/workspace";
 
 type WorkspaceMode = "local" | "worktree";

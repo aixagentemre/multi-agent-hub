@@ -1,11 +1,11 @@
 import { msg } from "gt-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@agenthub/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@agenthub/client-runtime/state/shell";
 import type { ThreadPreviewState } from "../../previewStateStore";
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
-import { resolveWorkspaceFilePath } from "@t3tools/shared/path";
+import { formatFilePathForClipboard } from "@agenthub/client-runtime/media-actions";
+import { resolveWorkspaceFilePath } from "@agenthub/shared/path";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
 import {
@@ -13,16 +13,16 @@ import {
   type ScopedThreadRef,
   type PreviewSessionSnapshot,
   type ServerSettings,
-} from "@t3tools/contracts";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
+} from "@agenthub/contracts";
+import { scopeThreadRef } from "@agenthub/client-runtime/environment";
+import { sideThreadComposer, sideThreadKindOf } from "@agenthub/client-runtime/side-thread";
 import { readThreadShell } from "../../state/entities";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey } from "@agenthub/client-runtime/environment";
 import { useEffect } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@agenthub/client-runtime/state/runtime";
 import { useDiffPanelStore } from "../../diffPanelStore";
 import { type ThreadPanelPresentation } from "../../rightPanelLayout";
 import {

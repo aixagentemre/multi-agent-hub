@@ -34,18 +34,18 @@ import {
   injectMcpAppDocumentBootstrap,
   injectMcpAppThemeBootstrap,
   MCP_APP_MAX_HTML_BYTES,
-} from "@t3tools/shared/mcpApp";
+} from "@agenthub/shared/mcpApp";
 import {
   AuthOrchestrationOperateScope,
   AuthSessionId,
   ORCHESTRATION_PROTOCOL_HEADER,
-} from "@t3tools/contracts";
-import { layerOtlpSerialization } from "@t3tools/shared/observability";
+} from "@agenthub/contracts";
+import { layerOtlpSerialization } from "@agenthub/shared/observability";
 import {
   DESKTOP_READINESS_PROOF_PATH,
   isValidDesktopReadinessProof,
-} from "@t3tools/shared/desktopReadinessProof";
-import { FILE_PREVIEW_SCROLL_SCRIPT } from "@t3tools/shared/htmlRender";
+} from "@agenthub/shared/desktopReadinessProof";
+import { FILE_PREVIEW_SCROLL_SCRIPT } from "@agenthub/shared/htmlRender";
 
 import { openMediaFile } from "./assets/MediaFile.ts";
 import * as EnvironmentAuth from "./auth/EnvironmentAuth.ts";

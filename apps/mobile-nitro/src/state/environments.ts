@@ -1,11 +1,11 @@
-import { ConnectionOnboarding } from "@t3tools/client-runtime/connection";
-import { createEnvironmentPresentationAtoms } from "@t3tools/client-runtime/state/presentation";
-import { createRuntimeCommand } from "@t3tools/client-runtime/state/runtime";
+import { ConnectionOnboarding } from "@agenthub/client-runtime/connection";
+import { createEnvironmentPresentationAtoms } from "@agenthub/client-runtime/state/presentation";
+import { createRuntimeCommand } from "@agenthub/client-runtime/state/runtime";
 import {
   createEnvironmentShellAtoms,
   createEnvironmentSnapshotAtom,
-} from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts";
+} from "@agenthub/client-runtime/state/shell";
+import type { EnvironmentId } from "@agenthub/contracts";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

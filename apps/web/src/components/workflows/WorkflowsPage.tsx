@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { workflowReferenceThreadId } from "@t3tools/client-runtime/workflows";
-import { EnvironmentId, type WorkflowRunSubject } from "@t3tools/contracts";
+import { thrownErrorMessage } from "@agenthub/client-runtime/errors";
+import { workflowReferenceThreadId } from "@agenthub/client-runtime/workflows";
+import { EnvironmentId, type WorkflowRunSubject } from "@agenthub/contracts";
 import { Link, useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { FileCode2Icon } from "lucide-react";

@@ -15,7 +15,7 @@ import {
   layers,
   maxLoadWait,
   motion,
-} from "@t3tools/client-runtime/welcome-motion";
+} from "@agenthub/client-runtime/welcome-motion";
 
 const sources = {
   horizon: require("../../../assets/welcome-motion/horizon.jpg"),

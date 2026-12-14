@@ -1,6 +1,6 @@
-import type { UsageProviderKind } from "@t3tools/contracts";
+import type { UsageProviderKind } from "@agenthub/contracts";
 
-import { PROVIDER_DISPLAY_NAMES, ProviderDriverKind } from "@t3tools/contracts";
+import { PROVIDER_DISPLAY_NAMES, ProviderDriverKind } from "@agenthub/contracts";
 
 import type { UsageMetric } from "./usageShortcuts";
 

@@ -43,16 +43,16 @@ import {
   ClaudeSettings,
   CodexSettings,
   ProviderInstanceId,
-} from "@t3tools/contracts";
-import { makeKeyedCoalescingWorker } from "@t3tools/shared/KeyedCoalescingWorker";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/appImageRuntimeEnv";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution, mergePathEntries } from "@t3tools/shared/shell";
+} from "@agenthub/contracts";
+import { makeKeyedCoalescingWorker } from "@agenthub/shared/KeyedCoalescingWorker";
+import * as KeyedLock from "@agenthub/shared/KeyedLock";
+import { AgentScope } from "@agenthub/shared/AgentScope";
+import { stripAppImageRuntimeEnv } from "@agenthub/shared/appImageRuntimeEnv";
+import * as HostProcess from "@agenthub/shared/HostProcess";
+import { SpawnExecutableResolution, mergePathEntries } from "@agenthub/shared/shell";
 
-import { acpRegistryManagedBinaryDirectories } from "@t3tools/provider-acp-registry/server";
-import { getTerminalLabel } from "@t3tools/shared/terminalLabels";
+import { acpRegistryManagedBinaryDirectories } from "@agenthub/provider-acp-registry/server";
+import { getTerminalLabel } from "@agenthub/shared/terminalLabels";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -82,18 +82,18 @@ import * as ServerConfig from "../config.ts";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@t3tools/provider-core/server/instanceEnvironment";
+} from "@agenthub/provider-core/server/instanceEnvironment";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
 import { makeClaudeEnvironment } from "../provider/Drivers/ClaudeHome.ts";
 import type { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceRegistryHydration.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { increment, terminalSessionsTotal } from "../observability/Metrics.ts";
-import { expandHomeVariable } from "@t3tools/provider-core/server/pathExpansion";
+import { expandHomeVariable } from "@agenthub/provider-core/server/pathExpansion";
 import * as ProcessRunner from "../processRunner.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as NativeTelemetryClient from "../resourceTelemetry/NativeTelemetryClient.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
+import * as PtyAdapter from "@agenthub/shared/PtyAdapter";
 
 export {
   TerminalCwdError,

@@ -1,10 +1,10 @@
-import type { SourceControlProviderKind } from "@t3tools/contracts";
+import type { SourceControlProviderKind } from "@agenthub/contracts";
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@t3tools/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+} from "@agenthub/source-control-core/server/driver";
+import * as SourceControlRateLimit from "@agenthub/source-control-core/server/SourceControlRateLimit";
+import * as FeatureFlags from "@agenthub/shared/FeatureFlags";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -47,14 +47,14 @@ type DriverImport = () => Promise<{ readonly driver: SourceControlDriver }>;
 
 // Each driver is a large module graph, and most servers only ever talk to one host.
 const DRIVERS: Readonly<Record<string, DriverImport>> = {
-  github: () => import("@t3tools/source-control-github/server/driver"),
-  "cursor-origin": () => import("@t3tools/source-control-cursor-origin/server/driver"),
-  gitlab: () => import("@t3tools/source-control-gitlab/server/driver"),
-  gitcafe: () => import("@t3tools/source-control-gitcafe/server/driver"),
-  "tanstack-source": () => import("@t3tools/source-control-tanstack-source/server/driver"),
-  forgejo: () => import("@t3tools/source-control-forgejo/server/driver"),
-  bitbucket: () => import("@t3tools/source-control-bitbucket/server/driver"),
-  "azure-devops": () => import("@t3tools/source-control-azure-devops/server/driver"),
+  github: () => import("@agenthub/source-control-github/server/driver"),
+  "cursor-origin": () => import("@agenthub/source-control-cursor-origin/server/driver"),
+  gitlab: () => import("@agenthub/source-control-gitlab/server/driver"),
+  gitcafe: () => import("@agenthub/source-control-gitcafe/server/driver"),
+  "tanstack-source": () => import("@agenthub/source-control-tanstack-source/server/driver"),
+  forgejo: () => import("@agenthub/source-control-forgejo/server/driver"),
+  bitbucket: () => import("@agenthub/source-control-bitbucket/server/driver"),
+  "azure-devops": () => import("@agenthub/source-control-azure-devops/server/driver"),
 };
 
 /** Drivers offered only while their feature flag is on. */

@@ -7,9 +7,9 @@ import {
   type SpeechAudioEncoding,
   type SpeechModelUnloadTimeout,
   type SpeechTranscriptionOptions,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { speechPcm16ToFloat32 } from "@t3tools/shared/speech";
+} from "@agenthub/contracts";
+import * as HostProcess from "@agenthub/shared/HostProcess";
+import { speechPcm16ToFloat32 } from "@agenthub/shared/speech";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

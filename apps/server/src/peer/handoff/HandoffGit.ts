@@ -3,11 +3,11 @@ import {
   T3_PROJECT_FILE_NAME,
   VcsProcessTimeoutError,
   type WorktreeSubmodules,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { resolveProjectFileBackedSetting } from "@t3tools/shared/projectSettings";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
+} from "@agenthub/contracts";
+import * as HostProcess from "@agenthub/shared/HostProcess";
+import * as KeyedLock from "@agenthub/shared/KeyedLock";
+import { resolveProjectFileBackedSetting } from "@agenthub/shared/projectSettings";
+import { parseT3ProjectFile } from "@agenthub/shared/t3ProjectFile";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

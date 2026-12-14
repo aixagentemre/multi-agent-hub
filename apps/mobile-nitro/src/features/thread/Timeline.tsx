@@ -1,28 +1,28 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@agenthub/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { formatMessageTimestamp } from "@t3tools/shared/messageTimestamp";
-import { notificationChildThreadId } from "@t3tools/client-runtime/state/thread-execution";
+} from "@agenthub/client-runtime/state/runtime";
+import { formatMessageTimestamp } from "@agenthub/shared/messageTimestamp";
+import { notificationChildThreadId } from "@agenthub/client-runtime/state/thread-execution";
 import {
   type SubagentThreadTarget,
   subagentThreadTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@agenthub/client-runtime/state/thread-subagents";
 import {
   resolveUserMessageFileCards,
   resolveUserMessagePresentation,
   splitUserMessageFileQuotes,
-} from "@t3tools/client-runtime/user-message";
+} from "@agenthub/client-runtime/user-message";
 import {
   isJsonToolText,
   threadReadTarget,
   toolCallLines,
   turnItemDetailRevision,
   turnItemOutputText,
-} from "@t3tools/client-runtime/work-log/item-detail";
+} from "@agenthub/client-runtime/work-log/item-detail";
 import {
   formatItemFullDetail,
   isContextCompactionActivityGroup,
@@ -31,16 +31,16 @@ import {
   type ThreadFeedEntry,
   type WorkRowCopyRequest,
   workEntryRowLabel,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@agenthub/client-runtime/work-log/thread-feed";
 import {
   getQuestionAnswerHistory,
   userInputRequestQuestions,
-} from "@t3tools/client-runtime/work-log/user-input";
+} from "@agenthub/client-runtime/work-log/user-input";
 import {
   resolveWorkEntryToolPresentation,
   type ToolGroupSummaryKind,
   toolGroupAction,
-} from "@t3tools/client-runtime/work-log/presentation";
+} from "@agenthub/client-runtime/work-log/presentation";
 import {
   type AssistantCitation,
   type EnvironmentId,
@@ -51,19 +51,19 @@ import {
   type RunId,
   type ScopedThreadRef,
   type ThreadGuestMessage,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   assistantCitationLabel,
   assistantCitationsToPlainText,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
+} from "@agenthub/shared/assistantCitations";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
-import { hostedThreadLink } from "@t3tools/shared/threadLinks";
+} from "@agenthub/shared/composerContextReferences";
+import { formatDuration } from "@agenthub/shared/orchestrationTimingCopy";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@agenthub/shared/proposedPlanText";
+import { hostedThreadLink } from "@agenthub/shared/threadLinks";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, plural, part } from "gt-i18n";
 import { createContext, memo, useContext, useEffect, useRef, useState } from "react";

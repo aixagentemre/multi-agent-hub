@@ -1,19 +1,19 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentEnsureOptions,
   DesktopSshEnvironmentTarget,
-} from "@t3tools/contracts";
-import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/httpReadiness";
-import { cliReleaseDownloadBaseUrl } from "@t3tools/shared/cliRelease";
-import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import * as NetService from "@t3tools/shared/Net";
-import { extractJsonObject, fromLenientJson } from "@t3tools/shared/schemaJson";
-import { satisfiesSemverRange } from "@t3tools/shared/semver";
+} from "@agenthub/contracts";
+import { waitForHttpReady as waitForHttpReadyShared } from "@agenthub/shared/httpReadiness";
+import { cliReleaseDownloadBaseUrl } from "@agenthub/shared/cliRelease";
+import { redactConfiguredUrl } from "@agenthub/shared/httpObservability";
+import * as KeyedLock from "@agenthub/shared/KeyedLock";
+import * as NetService from "@agenthub/shared/Net";
+import { extractJsonObject, fromLenientJson } from "@agenthub/shared/schemaJson";
+import { satisfiesSemverRange } from "@agenthub/shared/semver";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -2498,7 +2498,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
 export class SshEnvironmentManager extends Context.Service<
   SshEnvironmentManager,
   SshEnvironmentManagerShape
->()("@t3tools/ssh/tunnel/SshEnvironmentManager") {
+>()("@agenthub/ssh/tunnel/SshEnvironmentManager") {
   static readonly layer = (options: SshEnvironmentManagerOptions = {}) =>
     Layer.effect(SshEnvironmentManager, makeSshEnvironmentManager(options));
 }

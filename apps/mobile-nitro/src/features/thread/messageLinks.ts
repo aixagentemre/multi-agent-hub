@@ -1,15 +1,15 @@
-import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@agenthub/contracts";
 import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@t3tools/shared/markdownLinks";
+} from "@agenthub/shared/markdownLinks";
 import {
   guessThreadLinkRef,
   parseThreadLinkHref,
   type ThreadLink,
   threadLinkCandidates,
-} from "@t3tools/shared/threadLinks";
-import { parseWorkflowRunHref, type WorkflowRunLink } from "@t3tools/shared/workflowRunLinks";
+} from "@agenthub/shared/threadLinks";
+import { parseWorkflowRunHref, type WorkflowRunLink } from "@agenthub/shared/workflowRunLinks";
 
 import { loopbackUrlForDevice } from "../browser/browserTabs.ts";
 

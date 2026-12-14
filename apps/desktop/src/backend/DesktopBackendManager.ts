@@ -28,14 +28,14 @@ import {
   DesktopTelemetryControlMessage,
   type DesktopTelemetryControlMessage as DesktopTelemetryControlMessageValue,
   type DatabaseMigrationProgress,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   databaseMigrationProgress,
   isRunningDatabaseMigrations,
-} from "@t3tools/shared/databaseMigrationLog";
-import * as NetService from "@t3tools/shared/Net";
-import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/httpReadiness";
-import { manageTailscaleServe } from "@t3tools/tailscale";
+} from "@agenthub/shared/databaseMigrationLog";
+import * as NetService from "@agenthub/shared/Net";
+import { waitForHttpReady as waitForHttpReadyShared } from "@agenthub/shared/httpReadiness";
+import { manageTailscaleServe } from "@agenthub/tailscale";
 
 import { m } from "../i18n/messages.ts";
 import * as DesktopObservability from "../app/DesktopObservability.ts";

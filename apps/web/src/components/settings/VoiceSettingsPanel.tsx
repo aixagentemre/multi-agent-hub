@@ -1,5 +1,5 @@
 import { ReadAloudSettingsSection } from "./ReadAloudSettingsSection";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@agenthub/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -13,8 +13,8 @@ import {
   unloadEnvironmentSpeechModel,
   updateEnvironmentSpeechAcceleration,
   updateEnvironmentSpeechModelUnloadTimeout,
-} from "@t3tools/client-runtime/voice-input";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
+} from "@agenthub/client-runtime/voice-input";
+import type { PreparedConnection } from "@agenthub/client-runtime/connection";
 import {
   AuthFilesystemReadScope,
   AuthSettingsWriteScope,
@@ -31,17 +31,17 @@ import {
   type SpeechCustomWords,
   type SpeechModelUnloadTimeout,
   type VoiceShortcutMode,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import * as Option from "effect/Option";
-import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
-import { resolveSpeechPostProcessingModelSelection } from "@t3tools/shared/serverSettings";
+import { createModelSelection, pickModelSelection } from "@agenthub/shared/model";
+import { resolveSpeechPostProcessingModelSelection } from "@agenthub/shared/serverSettings";
 import {
   cloudSpeechLanguages,
   chooseSetupSpeechModel,
   recommendSpeechModels,
   speechModelDownloadPercent,
   type SpeechRecommendationRole,
-} from "@t3tools/shared/speech";
+} from "@agenthub/shared/speech";
 import {
   AudioLinesIcon,
   CheckIcon,

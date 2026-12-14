@@ -1,12 +1,12 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@t3tools/contracts";
+import { thrownErrorMessage } from "@agenthub/client-runtime/errors";
+import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@agenthub/contracts";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@t3tools/client-runtime/pull-request-link-input";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@agenthub/client-runtime/pull-request-link-input";
+import { scopedThreadKey } from "@agenthub/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@agenthub/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useRef, useState } from "react";
 import { m } from "~/i18n/messages";

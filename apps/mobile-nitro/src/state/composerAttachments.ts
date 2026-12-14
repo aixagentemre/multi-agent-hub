@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ConnectionTransientError } from "@t3tools/client-runtime/connection";
-import { IMAGE_ATTACHMENT_MAX_EDGE } from "@t3tools/client-runtime/image-attachment-size";
+import { ConnectionTransientError } from "@agenthub/client-runtime/connection";
+import { IMAGE_ATTACHMENT_MAX_EDGE } from "@agenthub/client-runtime/image-attachment-size";
 import {
   attachmentUploadError,
   type AttachmentUploadStatus,
   createAttachmentUploadRegistry,
-} from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@agenthub/client-runtime/state/attachment-uploads";
 import {
   clampFileAttachmentUploadBytes,
   createAttachmentEnvironmentAtoms,
@@ -13,10 +13,10 @@ import {
   fileAttachmentTooLargeMessage,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
-} from "@t3tools/client-runtime/state/attachments";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { nextPastedTextFileName } from "@t3tools/client-runtime/text-paste";
+} from "@agenthub/client-runtime/state/attachments";
+import { resolveAssetUrl } from "@agenthub/client-runtime/state/assets";
+import { runAtomCommand } from "@agenthub/client-runtime/state/runtime";
+import { nextPastedTextFileName } from "@agenthub/client-runtime/text-paste";
 import {
   AuthOrchestrationOperateScope,
   type ChatFileAttachment,
@@ -28,7 +28,7 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
   type ServerConfig,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import { T3UIKit, type PickedAttachment } from "app-t3uikit";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

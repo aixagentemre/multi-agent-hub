@@ -2,14 +2,14 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
-} from "@t3tools/client-runtime/connect-device-notices";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@agenthub/client-runtime/connect-device-notices";
+import { runAtomCommand } from "@agenthub/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthConnectDevice,
   type AuthPairingLink,
   type EnvironmentId,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg, part, plural } from "gt-i18n";
 import { Fragment, useEffect, useRef } from "react";

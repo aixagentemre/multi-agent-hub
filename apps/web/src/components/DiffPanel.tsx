@@ -5,16 +5,16 @@ import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@t3tools/client-runtime/errors";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadStructure } from "@t3tools/client-runtime/state/shell";
+} from "@agenthub/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@agenthub/client-runtime/errors";
+import { scopeThreadRef } from "@agenthub/client-runtime/environment";
+import type { EnvironmentThreadStructure } from "@agenthub/client-runtime/state/shell";
 import {
   CHECKPOINT_DIFF_TRUNCATED_MARKER,
   type ReviewBranchCommitsResult,
   type ScopedThreadRef,
   type RunId,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -48,7 +48,7 @@ import {
   branchChangesStatusRevision,
   revisionedQuery,
   workingTreeStatusRevision,
-} from "@t3tools/client-runtime/state/revisionedQuery";
+} from "@agenthub/client-runtime/state/revisionedQuery";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import {
@@ -61,9 +61,9 @@ import {
   useDiffPanelStore,
 } from "../diffPanelStore";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { isTestChangedFile } from "@t3tools/shared/changedFileKind";
-import { workspaceRelativeFilePath } from "@t3tools/shared/path";
-import { isWorkspaceImagePreviewPath } from "@t3tools/shared/mediaPreview";
+import { isTestChangedFile } from "@agenthub/shared/changedFileKind";
+import { workspaceRelativeFilePath } from "@agenthub/shared/path";
+import { isWorkspaceImagePreviewPath } from "@agenthub/shared/mediaPreview";
 import { ChatMarkdownAssetImage } from "./chat/ChatMarkdownMedia";
 import { workspaceAssetResource } from "./files/filePreviewMode";
 import { useHideTestFiles } from "./diffs/useHideTestFiles";
@@ -140,7 +140,7 @@ import { observeIntersection } from "~/lib/observeIntersection";
 import { useReviewFilePatches } from "./diffs/useReviewFilePatches";
 import { DiffFileLoadingBoundary } from "./diffs/DiffFileLoadingBoundary";
 import { DiffFileStatus } from "./diffs/DiffFileStatus";
-import { projectCommitUrl } from "@t3tools/client-runtime/change-request-links";
+import { projectCommitUrl } from "@agenthub/client-runtime/change-request-links";
 import {
   isRelativePathInsideFolder,
   repositorySectionForPath,
@@ -148,7 +148,7 @@ import {
   threadGitRepositories,
   turnDiffSections,
   type TurnDiffSection,
-} from "@t3tools/client-runtime/state/thread-repositories";
+} from "@agenthub/client-runtime/state/thread-repositories";
 import { useOpenLink } from "../browser/useOpenLink";
 
 type DiffThemeType = "light" | "dark";

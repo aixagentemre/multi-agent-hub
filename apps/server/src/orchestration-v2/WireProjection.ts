@@ -1,4 +1,4 @@
-import { isIntermediateCheckpointBaseline } from "@t3tools/contracts";
+import { isIntermediateCheckpointBaseline } from "@agenthub/contracts";
 import type {
   CheckpointId,
   MessageId,
@@ -14,18 +14,18 @@ import type {
   OrchestrationV2ThreadStreamItem,
   OrchestrationV2TurnItem,
   OrchestrationV2TurnItemStatus,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   dedupeSubagentBodies,
   dedupeTurnItemBodies,
-} from "@t3tools/shared/orchestrationV2DedupedBodies";
-import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@t3tools/shared/mcpApp";
+} from "@agenthub/shared/orchestrationV2DedupedBodies";
+import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@agenthub/shared/mcpApp";
 import {
   commandIndicatesFailure,
   compactDynamicToolOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@agenthub/shared/toolOutput";
 
 import { graphemePrefix } from "../utils/graphemePrefix.ts";
 

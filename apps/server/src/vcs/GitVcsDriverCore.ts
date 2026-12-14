@@ -41,16 +41,16 @@ import {
   trimAsciiWhitespace,
   type VcsCreateWorktreeInput,
   type VcsRef,
-} from "@t3tools/contracts";
-import { createLegacyTextEncodingDetector } from "@t3tools/shared/filePreview";
-import { dedupeRemoteBranchesWithLocalMatches, refSearchMatches } from "@t3tools/shared/git";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { compactTraceAttributes } from "@t3tools/shared/observability";
-import { decodeJsonResult } from "@t3tools/shared/schemaJson";
-import { resolveSpawnCommand, runsGitWithoutConsole } from "@t3tools/shared/shell";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
-import { resolveProjectFileBackedSetting } from "@t3tools/shared/projectSettings";
+} from "@agenthub/contracts";
+import { createLegacyTextEncodingDetector } from "@agenthub/shared/filePreview";
+import { dedupeRemoteBranchesWithLocalMatches, refSearchMatches } from "@agenthub/shared/git";
+import * as HostProcess from "@agenthub/shared/HostProcess";
+import * as KeyedLock from "@agenthub/shared/KeyedLock";
+import { compactTraceAttributes } from "@agenthub/shared/observability";
+import { decodeJsonResult } from "@agenthub/shared/schemaJson";
+import { resolveSpawnCommand, runsGitWithoutConsole } from "@agenthub/shared/shell";
+import { parseT3ProjectFile } from "@agenthub/shared/t3ProjectFile";
+import { resolveProjectFileBackedSetting } from "@agenthub/shared/projectSettings";
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/Metrics.ts";
 import { collapseBinaryFormatPatches, isBinaryFormat } from "./binaryFormatDiff.ts";
 import { branchNameFromHeadRef } from "./gitRefs.ts";

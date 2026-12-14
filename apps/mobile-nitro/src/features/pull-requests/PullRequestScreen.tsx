@@ -3,19 +3,19 @@ import {
   DEFAULT_ACTIVITY_FILTER,
   filterPullRequestActivity,
   type ActivityFilter,
-} from "@t3tools/client-runtime/pull-request-activity-filter";
+} from "@agenthub/client-runtime/pull-request-activity-filter";
 import {
   pullRequestChecksRefreshIntervalMs,
   resolvePullRequestDetailChecks,
-} from "@t3tools/client-runtime/pull-request-checks";
+} from "@agenthub/client-runtime/pull-request-checks";
 import {
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@t3tools/client-runtime/pull-request-editing";
-import { reviewGuideState, stopFilePaths } from "@t3tools/client-runtime/review-guide-tour";
-import { pullRequestReferenceHostTarget } from "@t3tools/client-runtime/change-request-links";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@agenthub/client-runtime/pull-request-editing";
+import { reviewGuideState, stopFilePaths } from "@agenthub/client-runtime/review-guide-tour";
+import { pullRequestReferenceHostTarget } from "@agenthub/client-runtime/change-request-links";
+import { sourceControlClients } from "@agenthub/client-runtime/source-control-clients";
+import { runAtomCommand } from "@agenthub/client-runtime/state/runtime";
 import type {
   PullRequestActivity,
   PullRequestComment,
@@ -26,7 +26,7 @@ import type {
   PullRequestReviewGuideStop,
   PullRequestStack,
   PullRequestSummary,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import {
   createContext,

@@ -1,5 +1,5 @@
-import { pullRequestChecksRefreshIntervalMs } from "@t3tools/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@t3tools/contracts";
+import { pullRequestChecksRefreshIntervalMs } from "@agenthub/client-runtime/pull-request-checks";
+import type { PullRequestCheck } from "@agenthub/contracts";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

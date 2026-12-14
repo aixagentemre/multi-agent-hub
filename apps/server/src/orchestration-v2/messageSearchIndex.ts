@@ -1,7 +1,7 @@
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@t3tools/shared/composerContextReferences";
-import { markdownLinkDestinationScanner } from "@t3tools/shared/markdownLinks";
-import { INDEX_DROPPED_ACCENTS } from "@t3tools/shared/paletteSearch";
+import { assistantCitationsToPlainText } from "@agenthub/shared/assistantCitations";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@agenthub/shared/composerContextReferences";
+import { markdownLinkDestinationScanner } from "@agenthub/shared/markdownLinks";
+import { INDEX_DROPPED_ACCENTS } from "@agenthub/shared/paletteSearch";
 import * as Effect from "effect/Effect";
 import type * as SqlClient from "effect/sql/SqlClient";
 

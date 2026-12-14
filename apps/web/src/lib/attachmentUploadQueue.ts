@@ -5,21 +5,21 @@ import {
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
   type ChatAttachment,
   type EnvironmentId,
-} from "@t3tools/contracts";
-import { parseScopedThreadKey } from "@t3tools/client-runtime/environment";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
+} from "@agenthub/contracts";
+import { parseScopedThreadKey } from "@agenthub/client-runtime/environment";
+import { errorDisplayMessage } from "@agenthub/client-runtime/errors";
+import { resolveAssetUrl } from "@agenthub/client-runtime/state/assets";
 import {
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@agenthub/client-runtime/state/attachment-uploads";
 import {
   deletePendingAttachmentUpload,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
   type PersistedAttachmentVerification,
-} from "@t3tools/client-runtime/state/attachments";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@agenthub/client-runtime/state/attachments";
+import { runAtomCommand } from "@agenthub/client-runtime/state/runtime";
 import { create } from "zustand";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

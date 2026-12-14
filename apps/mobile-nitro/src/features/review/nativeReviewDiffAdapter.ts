@@ -1,6 +1,6 @@
-import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
-import { diffChangeMarker, findDiffExcerpt } from "@t3tools/shared/diffExcerpt";
-import { isFileReviewSectionId } from "@t3tools/shared/reviewCommentFormat";
+import { cutLineNoteStart } from "@agenthub/shared/diffCutLines";
+import { diffChangeMarker, findDiffExcerpt } from "@agenthub/shared/diffExcerpt";
+import { isFileReviewSectionId } from "@agenthub/shared/reviewCommentFormat";
 import type {
   NativeReviewDiffFile,
   NativeReviewDiffRow,

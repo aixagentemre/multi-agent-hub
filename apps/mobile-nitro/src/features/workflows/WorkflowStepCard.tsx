@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { resolveLinkedThreadOpen } from "@t3tools/client-runtime/linked-thread";
+import { scopeThreadRef } from "@agenthub/client-runtime/environment";
+import { offersLinkedEnvironments } from "@agenthub/client-runtime/link-request";
+import { resolveLinkedThreadOpen } from "@agenthub/client-runtime/linked-thread";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { relativeTime } from "@t3tools/client-runtime/state/thread-list";
+} from "@agenthub/client-runtime/state/runtime";
+import { relativeTime } from "@agenthub/client-runtime/state/thread-list";
 import {
   buildWorkflowFeed,
   buildWorkflowTimeline,
@@ -20,14 +20,14 @@ import {
   type WorkflowBeat,
   type WorkflowRunNode,
   type WorkflowRunTone,
-} from "@t3tools/client-runtime/workflows";
+} from "@agenthub/client-runtime/workflows";
 import {
   EnvironmentId,
   ThreadId,
   type ScopedThreadRef,
   type WorkflowRunDetail,
-} from "@t3tools/contracts";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+} from "@agenthub/contracts";
+import { themeColorWithAlpha } from "@agenthub/shared/mobileTheme";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";

@@ -1,10 +1,10 @@
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { imageMimeTypeFromBytes } from "@agenthub/shared/image";
+import * as HostProcess from "@agenthub/shared/HostProcess";
 import * as NodeUtil from "node:util";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
-import { readToolOutputImage } from "@t3tools/shared/toolOutput";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
+import { AgentScope } from "@agenthub/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@agenthub/shared/model";
+import { readToolOutputImage } from "@agenthub/shared/toolOutput";
+import { viewedImagePreviewPath } from "@agenthub/shared/mediaPreview";
 import * as Predicate from "effect/Predicate";
 import {
   ProviderDriverKind,
@@ -26,7 +26,7 @@ import {
   type ProviderInstanceId,
   type MessageId,
   type OrchestrationV2ProviderTurnTokenUsage,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import type { PiSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -45,25 +45,25 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachmentPrompt";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as ProviderHost from "@agenthub/provider-core/server/ProviderHost";
+import { providerMessageTextWithAttachmentPaths } from "@agenthub/provider-core/server/attachmentPrompt";
+import { mcpToolPresentation } from "@agenthub/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@agenthub/provider-core/server/McpProviderSessions";
 import { parsePiCompactCommand, type PiCompactCommand } from "./commands.ts";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+import { mergeProviderInstanceEnvironment } from "@agenthub/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@agenthub/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@agenthub/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@agenthub/provider-core/server/ProviderContinuationRequests";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapterDriver";
+} from "@agenthub/provider-core/server/adapterDriver";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@agenthub/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@agenthub/provider-core/server/selectionTransition";
 import {
   findReportedPiModel,
   makePiRpcConnection,

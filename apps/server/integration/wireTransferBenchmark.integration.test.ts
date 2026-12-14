@@ -5,11 +5,11 @@ import * as NodeHttpPlatform from "@effect/platform-node/NodeHttpPlatform";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import * as AcpRegistryRuntimeCoordinator from "@agenthub/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@agenthub/provider-acp-registry/server/AcpRegistrySupport";
+import * as McpProviderSessions from "@agenthub/provider-core/server/McpProviderSessions";
+import * as ProviderLatestVersions from "@agenthub/provider-core/server/ProviderLatestVersions";
+import * as SecretResolver from "@agenthub/secret-provider-core/server/SecretResolver";
 import {
   AuthEnvironmentScope,
   AuthOrchestrationReadScope,
@@ -67,12 +67,12 @@ import {
   type VcsStatusRemoteResult,
   type VcsStatusStreamEvent,
   type WsSubscribeServerConfigRpc,
-} from "@t3tools/contracts";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
-import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybindings";
-import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
-import * as RelayClient from "@t3tools/shared/relayClient";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+} from "@agenthub/contracts";
+import * as FeatureFlags from "@agenthub/shared/FeatureFlags";
+import { KEYBINDINGS_DEFAULTS_DIGEST } from "@agenthub/shared/keybindings";
+import * as PtyAdapter from "@agenthub/shared/PtyAdapter";
+import * as RelayClient from "@agenthub/shared/relayClient";
+import { SpawnExecutableResolution } from "@agenthub/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";

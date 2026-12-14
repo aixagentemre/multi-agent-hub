@@ -3,9 +3,9 @@ import {
   isCompactionCommandMessage,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
+} from "@agenthub/contracts";
+import { assistantCitationsToPlainText } from "@agenthub/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@agenthub/shared/composerContextReferences";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

@@ -1,5 +1,5 @@
-import { ThreadSwipePreferences } from "@t3tools/client-runtime/state/thread-list";
-import { ReadAloudSettings } from "@t3tools/contracts";
+import { ThreadSwipePreferences } from "@agenthub/client-runtime/state/thread-list";
+import { ReadAloudSettings } from "@agenthub/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -7,16 +7,16 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
-import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
+import { SavedViewIdentity } from "@agenthub/client-runtime/saved-views";
+import { readSearchQueryHistory } from "@agenthub/client-runtime/search-query-history";
 import {
   PullRequestListControls,
   PullRequestSavedView,
-} from "@t3tools/client-runtime/pull-request-list";
+} from "@agenthub/client-runtime/pull-request-list";
 import {
   HostPressureDismissal,
   type HostPressureDismissals,
-} from "@t3tools/client-runtime/host-pressure-dismissals";
+} from "@agenthub/client-runtime/host-pressure-dismissals";
 import {
   EnvironmentId,
   IssueInvolvement,
@@ -26,8 +26,8 @@ import {
   type ProviderInstanceId,
   PullRequestMergeMethod,
   type SidebarProjectGroupingMode,
-} from "@t3tools/contracts";
-import { ToolCallVisibility } from "@t3tools/contracts/settings";
+} from "@agenthub/contracts";
+import { ToolCallVisibility } from "@agenthub/contracts/settings";
 import type { AndroidNavigationStyle } from "../lib/androidNavigationStyle";
 import type { MobileFontId, MobileMonoFontId } from "../lib/fontFamilies";
 import type { ComposerEnterBehavior } from "../lib/composerEnterBehavior";
@@ -251,7 +251,7 @@ export class MobilePreferencesStore extends Context.Service<
       transform: (current: Preferences) => Partial<Preferences>,
     ) => Effect.Effect<Preferences, MobilePreferencesSaveError>;
   }
->()("@t3tools/mobile/persistence/mobile-preferences/MobilePreferencesStore") {}
+>()("@agenthub/mobile/persistence/mobile-preferences/MobilePreferencesStore") {}
 
 const isReadAloudSettings = Schema.is(ReadAloudSettings);
 const isToolCallVisibility = Schema.is(ToolCallVisibility);

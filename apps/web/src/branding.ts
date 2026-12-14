@@ -1,4 +1,4 @@
-import type { DesktopAppBranding } from "@t3tools/contracts";
+import type { DesktopAppBranding } from "@agenthub/contracts";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

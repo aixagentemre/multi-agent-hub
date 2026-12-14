@@ -71,14 +71,14 @@ import {
   resolveProjectProviderInstanceEnabled,
   liveQuestionRequestIds,
   SECRET_REQUEST_UNSAVED_NOTE,
-} from "@t3tools/contracts";
-import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@t3tools/shared/model";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveModelFavoriteSlug } from "@t3tools/shared/serverSettings";
-import { formatThreadLink } from "@t3tools/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@t3tools/shared/threadPullRequests";
+} from "@agenthub/contracts";
+import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@agenthub/shared/model";
+import { backgroundWorkHoldsCompletion } from "@agenthub/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@agenthub/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@agenthub/shared/projectSettings";
+import { resolveModelFavoriteSlug } from "@agenthub/shared/serverSettings";
+import { formatThreadLink } from "@agenthub/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@agenthub/shared/threadPullRequests";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -104,7 +104,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@agenthub/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,

@@ -1,26 +1,26 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
-import { queuedRunEditBlockedReason } from "@t3tools/client-runtime/queued-run-edit";
-import { queuedRunMoves } from "@t3tools/client-runtime/state/thread-workflows";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
+import { collectComposerModelMentions } from "@agenthub/client-runtime/composer-model-mentions";
+import { queuedRunEditBlockedReason } from "@agenthub/client-runtime/queued-run-edit";
+import { queuedRunMoves } from "@agenthub/client-runtime/state/thread-workflows";
+import { resolveUserMessagePresentation } from "@agenthub/client-runtime/user-message";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   type RunId,
   type ThreadId,
-} from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
+} from "@agenthub/contracts";
+import { assistantCitationsToPlainText } from "@agenthub/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
+} from "@agenthub/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerFileLinksToPlainText,
   restoreTrailingTokenSpace,
-} from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@agenthub/shared/composerInlineTokens";
+import { markdownMathRanges } from "@agenthub/shared/markdownMath";
 import { T3UIKit } from "app-t3uikit";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";

@@ -1,14 +1,14 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { threadGroups } from "@t3tools/client-runtime/state/thread-groups";
-import { canSnooze } from "@t3tools/client-runtime/state/thread-settled";
+import { scopedThreadKey, scopeThreadRef } from "@agenthub/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@agenthub/client-runtime/state/models";
+import { threadGroups } from "@agenthub/client-runtime/state/thread-groups";
+import { canSnooze } from "@agenthub/client-runtime/state/thread-settled";
 import {
   hasUnseenCompletion,
   resolveThreadListRowStatus,
   type ThreadListStatus,
-} from "@t3tools/client-runtime/state/thread-status";
-import { resolveThreadCurrentPullRequestLink } from "@t3tools/client-runtime/thread-pull-requests";
-import type { TimestampFormat } from "@t3tools/contracts/settings";
+} from "@agenthub/client-runtime/state/thread-status";
+import { resolveThreadCurrentPullRequestLink } from "@agenthub/client-runtime/thread-pull-requests";
+import type { TimestampFormat } from "@agenthub/contracts/settings";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import * as Schema from "effect/Schema";
@@ -22,7 +22,7 @@ import {
   type SnoozePreset,
 } from "../Sidebar.snooze";
 import { requestCustomSnooze } from "../customSnoozeDialogStore";
-import type { ScopedProjectRef, ThreadGroup } from "@t3tools/contracts";
+import type { ScopedProjectRef, ThreadGroup } from "@agenthub/contracts";
 import { T, part, plural, useGT, useMessages } from "gt-react";
 import {
   AlarmClockOffIcon,

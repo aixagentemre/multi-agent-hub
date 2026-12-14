@@ -1,16 +1,16 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { connectionCatalogDisplayUrl } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { connectionCatalogDisplayUrl } from "@agenthub/client-runtime/connection";
+import { errorDisplayMessage } from "@agenthub/client-runtime/errors";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+} from "@agenthub/client-runtime/secret-request";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@agenthub/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@agenthub/client-runtime/state/server";
 import {
   AuthFilesystemReadScope,
   AuthProvidersManageScope,
@@ -27,10 +27,10 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
   type SpeechBenchmarkTier,
-} from "@t3tools/contracts";
-import { formatBytes } from "@t3tools/shared/formatBytes";
-import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@t3tools/shared/speech";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
+} from "@agenthub/contracts";
+import { formatBytes } from "@agenthub/shared/formatBytes";
+import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@agenthub/shared/speech";
+import { cloudSpeechDisclosure } from "@agenthub/shared/speechCopy";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 import { msg, part, plural, type Msg } from "gt-i18n";

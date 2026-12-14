@@ -1,5 +1,5 @@
-import { hostRequestCode } from "@t3tools/shared/hostRequest";
-import * as RelayClient from "@t3tools/shared/relayClient";
+import { hostRequestCode } from "@agenthub/shared/hostRequest";
+import * as RelayClient from "@agenthub/shared/relayClient";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

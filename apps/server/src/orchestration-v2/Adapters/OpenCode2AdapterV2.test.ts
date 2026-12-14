@@ -20,24 +20,24 @@ import {
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ProviderTurn,
   type ProviderReplayEntry,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+} from "@agenthub/contracts";
+import * as IdAllocator from "@agenthub/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@agenthub/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@agenthub/provider-core/server/ProviderContinuationRequests";
+import { buildRuntimeInstructions } from "@agenthub/provider-core/server/runtimeInstructions";
 import {
   OPENCODE_2_STILL_STOPPING,
   OPENCODE_PROVIDER,
   t3McpServerName,
-} from "@t3tools/provider-opencode/testing";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { makeProviderReplayGate } from "@t3tools/provider-testing/replayGate";
-import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
+} from "@agenthub/provider-opencode/testing";
+import * as AdapterHarness from "@agenthub/provider-testing/adapterHarness";
+import { makeProviderReplayGate } from "@agenthub/provider-testing/replayGate";
+import { T3_MCP_TOOL_NAMES } from "@agenthub/shared/t3McpToolPresentation";
 import {
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@agenthub/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

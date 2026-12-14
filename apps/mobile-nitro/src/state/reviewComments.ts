@@ -3,17 +3,17 @@ import {
   type OrchestrationMessageContext,
   ReviewCommentContextRecord,
   type ScopedThreadRef,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   formatComposerContextReference,
   reidentifyComposerContext,
-} from "@t3tools/shared/composerContextReferences";
+} from "@agenthub/shared/composerContextReferences";
 import {
   buildReviewCommentContextRecord,
   relocateReviewComment,
   type ReviewCommentLine,
   type ReviewCommentTarget,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@agenthub/shared/reviewCommentFormat";
 import { Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 

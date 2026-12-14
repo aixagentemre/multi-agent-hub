@@ -1,5 +1,5 @@
-import { mediaReferenceFileName } from "@t3tools/client-runtime/media-reference";
-import { splitPullRequestBody } from "@t3tools/client-runtime/pull-request-markdown";
+import { mediaReferenceFileName } from "@agenthub/client-runtime/media-reference";
+import { splitPullRequestBody } from "@agenthub/client-runtime/pull-request-markdown";
 import {
   PullRequestImageAttachment,
   PullRequestMedia,

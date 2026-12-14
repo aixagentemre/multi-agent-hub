@@ -3,12 +3,12 @@ import {
   ProviderDriverKind,
   type ProviderInstallState,
   type ServerProviderCompatibilityAdvisory,
-} from "@t3tools/contracts";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/appImageRuntimeEnv";
-import { cliArchiveTarCommand, parseChecksums } from "@t3tools/shared/cliRelease";
-import { compareSemverVersions } from "@t3tools/shared/semver";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@t3tools/shared/shell";
+} from "@agenthub/contracts";
+import { stripAppImageRuntimeEnv } from "@agenthub/shared/appImageRuntimeEnv";
+import { cliArchiveTarCommand, parseChecksums } from "@agenthub/shared/cliRelease";
+import { compareSemverVersions } from "@agenthub/shared/semver";
+import * as HostProcess from "@agenthub/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@agenthub/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";

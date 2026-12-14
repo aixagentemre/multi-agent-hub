@@ -12,8 +12,8 @@ import type {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@agenthub/contracts";
+import * as ProviderAdapter from "@agenthub/provider-core/server/ProviderAdapter";
 
 interface CallViewBase {
   readonly instanceId: ProviderInstanceId;

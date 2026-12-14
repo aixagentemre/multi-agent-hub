@@ -1,11 +1,11 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@agenthub/client-runtime/environment";
 import { pipe } from "effect/Function";
 import type {
   AssistantCitation,
   OrchestrationV2ThreadShell,
   ScopedThreadRef,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   useRouter,
   type AnyRouter,
@@ -16,7 +16,7 @@ import {
   formatAssistantCitationHref,
   MAX_CITATION_HREF_LENGTH,
   parseAssistantCitationHref,
-} from "@t3tools/shared/assistantCitations";
+} from "@agenthub/shared/assistantCitations";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Result from "effect/Result";
 import { useEffect } from "react";

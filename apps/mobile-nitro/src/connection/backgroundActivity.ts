@@ -1,4 +1,4 @@
-import { BackgroundActivity } from "@t3tools/client-runtime/rpc";
+import { BackgroundActivity } from "@agenthub/client-runtime/rpc";
 import * as Effect from "effect/Effect";
 
 import { currentAppState, onAppStateChange } from "../platform/deviceSignals.ts";

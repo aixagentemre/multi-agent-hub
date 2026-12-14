@@ -1,16 +1,16 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { StartThreadTurnInput } from "@t3tools/client-runtime/operations";
+import { scopeThreadRef } from "@agenthub/client-runtime/environment";
+import { errorDisplayMessage } from "@agenthub/client-runtime/errors";
+import type { StartThreadTurnInput } from "@agenthub/client-runtime/operations";
 import {
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@agenthub/client-runtime/state/runtime";
 import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
-} from "@t3tools/client-runtime/unconfirmed-side-chat-fork";
+} from "@agenthub/client-runtime/unconfirmed-side-chat-fork";
 import {
   CommandId,
   MessageId,
@@ -18,7 +18,7 @@ import {
   type ModelSelection,
   type RuntimeMode,
   type ScopedThreadRef,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import * as SecureStore from "expo-secure-store";
 import { msg, useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";

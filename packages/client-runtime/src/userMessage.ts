@@ -10,16 +10,16 @@ import {
   type OrchestrationV2UserMessageInputIntent,
   type ReviewCommentContextRecord,
   ScheduledTaskId,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import {
   collectComposerContextReferences,
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import { filePreviewKind } from "@t3tools/shared/filePreview";
-import { imageMimeType } from "@t3tools/shared/image";
-import { isFileQuoteReviewComment } from "@t3tools/shared/reviewCommentFormat";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@agenthub/shared/composerContextReferences";
+import { filePreviewKind } from "@agenthub/shared/filePreview";
+import { imageMimeType } from "@agenthub/shared/image";
+import { isFileQuoteReviewComment } from "@agenthub/shared/reviewCommentFormat";
+import { videoMimeType } from "@agenthub/shared/video";
 import { msg } from "gt-i18n";
 
 /** The working row while Agent Hub's own compaction runs. */

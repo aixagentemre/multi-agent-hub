@@ -1,4 +1,4 @@
-import type { LinkedPrompt } from "@t3tools/shared/promptLinks";
+import type { LinkedPrompt } from "@agenthub/shared/promptLinks";
 import { msg, plural, part } from "gt-react";
 
 import {

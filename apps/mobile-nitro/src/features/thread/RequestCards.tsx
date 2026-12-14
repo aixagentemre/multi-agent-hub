@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { isPendingUserInputOptionSelected } from "@t3tools/client-runtime/state/pending-user-input";
+import { isPendingUserInputOptionSelected } from "@agenthub/client-runtime/state/pending-user-input";
 import {
   approvalTextParts,
   FULL_ACCESS_OVERRIDE_QUESTION,
@@ -8,9 +8,9 @@ import {
   pushHooksApprovalRows,
   type ThreadPendingApproval,
   type ThreadPendingUserInput,
-} from "@t3tools/client-runtime/state/thread-requests";
-import { buildPendingUserInputAnswers } from "@t3tools/client-runtime/state/pending-user-input";
-import type { ProviderApprovalOption, ScopedThreadRef } from "@t3tools/contracts";
+} from "@agenthub/client-runtime/state/thread-requests";
+import { buildPendingUserInputAnswers } from "@agenthub/client-runtime/state/pending-user-input";
+import type { ProviderApprovalOption, ScopedThreadRef } from "@agenthub/contracts";
 import { msg, plural, part as gtPart } from "gt-i18n";
 import { isLiquidGlassSupported } from "nitro-ui-glass";
 import { useState } from "react";

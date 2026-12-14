@@ -6,8 +6,8 @@ import type {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@agenthub/contracts";
+import type * as ProviderAdapter from "@agenthub/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -7,7 +7,7 @@ import type {
   RelayHostRequestReported,
   RelayHostRequestStatus,
   RelayManagedEndpointOrigin,
-} from "@t3tools/contracts/relay";
+} from "@agenthub/contracts/relay";
 import {
   bigint,
   boolean,

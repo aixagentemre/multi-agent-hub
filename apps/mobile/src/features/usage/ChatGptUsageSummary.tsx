@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts";
-import { CHATGPT_USAGE_URL } from "@t3tools/shared/usageLimits";
-import { collectExternalUsageLinks } from "@t3tools/shared/usageLimitsCopy";
+import type { EnvironmentId } from "@agenthub/contracts";
+import { CHATGPT_USAGE_URL } from "@agenthub/shared/usageLimits";
+import { collectExternalUsageLinks } from "@agenthub/shared/usageLimitsCopy";
 import { T, useMessages, Var } from "gt-react-native";
 import { use } from "react";
 import { Pressable, View } from "react-native";

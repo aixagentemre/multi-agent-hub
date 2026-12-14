@@ -29,12 +29,12 @@ import type {
   VcsStatusResult,
   VcsStatusStreamEvent,
   VcsStatusSubscriptionInput,
-} from "@t3tools/contracts";
-import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@t3tools/contracts";
-import { mergeGitStatusParts } from "@t3tools/shared/git";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { routineSpan, withoutRoutineSpans } from "@t3tools/shared/observability";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+} from "@agenthub/contracts";
+import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@agenthub/contracts";
+import { mergeGitStatusParts } from "@agenthub/shared/git";
+import * as KeyedLock from "@agenthub/shared/KeyedLock";
+import { routineSpan, withoutRoutineSpans } from "@agenthub/shared/observability";
+import { resolveProjectSettings } from "@agenthub/shared/projectSettings";
 
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";

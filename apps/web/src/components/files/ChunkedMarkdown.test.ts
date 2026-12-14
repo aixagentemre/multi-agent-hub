@@ -1,4 +1,4 @@
-import { countThreadSearchOccurrences } from "@t3tools/shared/threadSearch";
+import { countThreadSearchOccurrences } from "@agenthub/shared/threadSearch";
 import { expect, it } from "vite-plus/test";
 import { renderedMarkdownText } from "./ChunkedMarkdown";
 

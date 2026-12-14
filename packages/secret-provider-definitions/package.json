@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/secret-provider-definitions",
+  "name": "@agenthub/secret-provider-definitions",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,7 +9,7 @@
     }
   },
   "dependencies": {
-    "@t3tools/secret-provider-core": "workspace:*",
-    "@t3tools/secret-provider-onepassword": "workspace:*"
+    "@agenthub/secret-provider-core": "workspace:*",
+    "@agenthub/secret-provider-onepassword": "workspace:*"
   }
 }

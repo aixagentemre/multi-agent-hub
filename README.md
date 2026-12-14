@@ -20,4 +20,4 @@ Weitere Hinweise: [AGENTS.md](./AGENTS.md) und `docs/`.
 
 - `main` / `t3-base`: Import von T3 Code (Upstream-Commit `42820e3`), Branding-Texte auf „Agent Hub“ umgestellt, T3-Icons/Logos entfernt.
 - Der erste eigene Prototyp (Node-Server + schlanke UI) liegt im Branch `feat/mvp`.
-- Offen: eigene App-Icons und Namen für Desktop/Mobile, Paketnamen (`@t3tools/*`, CLI `t3`) umbenennen, Hub-Features.
+- Offen: eigene App-Icons und Namen für Desktop/Mobile, Paketnamen (`@agenthub/*`, CLI `t3`) umbenennen, Hub-Features.

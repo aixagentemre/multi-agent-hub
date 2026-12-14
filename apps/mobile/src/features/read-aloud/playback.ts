@@ -4,17 +4,17 @@ import {
   createReadAloudController,
   type SpeechPlayback,
   type SpokenWord,
-} from "@t3tools/client-runtime/read-aloud";
-import { speakSpeechMath } from "@t3tools/client-runtime/voice-input";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import { spokenWordAt, type SpeakMath } from "@t3tools/shared/read-aloud";
+} from "@agenthub/client-runtime/read-aloud";
+import { speakSpeechMath } from "@agenthub/client-runtime/voice-input";
+import { markdownMathRanges } from "@agenthub/shared/markdownMath";
+import { spokenWordAt, type SpeakMath } from "@agenthub/shared/read-aloud";
 import { getLocale } from "gt-react-native";
 import { AsyncResult } from "effect/reactivity";
 import { createAudioPlayer } from "expo-audio";
 import * as Speech from "expo-speech";
 import * as Option from "effect/Option";
 import { AppState, Platform } from "react-native";
-import type { EnvironmentId, ReadAloudSettings } from "@t3tools/contracts";
+import type { EnvironmentId, ReadAloudSettings } from "@agenthub/contracts";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { mobilePreferencesAtom } from "../../state/preferences";
 import { environmentSession } from "../../state/session";

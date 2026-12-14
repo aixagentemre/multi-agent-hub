@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { nativeLanguageName, SYSTEM_LANGUAGE } from "@t3tools/client-runtime/locales";
-import type { SidebarProjectGroupingMode } from "@t3tools/contracts";
+import { nativeLanguageName, SYSTEM_LANGUAGE } from "@agenthub/client-runtime/locales";
+import type { SidebarProjectGroupingMode } from "@agenthub/contracts";
 import { msg, type Msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

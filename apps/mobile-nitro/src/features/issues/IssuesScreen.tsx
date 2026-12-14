@@ -10,17 +10,17 @@ import {
   issueProjectChoiceKey,
   issueProjectChoices,
   type IssueProjectFilter,
-} from "@t3tools/client-runtime/issue-list";
-import type { MergedIssueList } from "@t3tools/client-runtime/state/issues";
-import { issueTrackerDetailText } from "@t3tools/client-runtime/state/issue-trackers";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@agenthub/client-runtime/issue-list";
+import type { MergedIssueList } from "@agenthub/client-runtime/state/issues";
+import { issueTrackerDetailText } from "@agenthub/client-runtime/state/issue-trackers";
+import { runAtomCommand } from "@agenthub/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueInvolvement,
   IssueListInput,
   IssueListSort,
   IssueListState,
-} from "@t3tools/contracts";
+} from "@agenthub/contracts";
 import { msg, type Msg } from "gt-i18n";
 import {
   createContext,

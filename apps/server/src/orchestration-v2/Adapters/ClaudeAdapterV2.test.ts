@@ -44,23 +44,23 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import type * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+} from "@agenthub/contracts";
+import * as IdAllocator from "@agenthub/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@agenthub/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@agenthub/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@agenthub/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@agenthub/provider-core/server/ProviderEventLoggers";
+import { makeProviderFailure } from "@agenthub/provider-core/server/failure";
+import type * as McpProviderSession from "@agenthub/provider-core/server/mcpSession";
 import {
   T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { formatClaudeResumeCompactionQuestion } from "@t3tools/shared/claudeCompaction";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { mcpAppFromToolItem, toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@agenthub/provider-core/server/orchestrationInstructions";
+import * as AdapterHarness from "@agenthub/provider-testing/adapterHarness";
+import * as HostProcess from "@agenthub/shared/HostProcess";
+import { formatClaudeResumeCompactionQuestion } from "@agenthub/shared/claudeCompaction";
+import { backgroundWorkHoldsCompletion } from "@agenthub/shared/orchestrationV2PendingBackgroundWork";
+import { mcpAppFromToolItem, toolOutputImages } from "@agenthub/shared/toolOutput";
 import { Tool } from "effect/ai";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

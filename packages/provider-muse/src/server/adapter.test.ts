@@ -13,14 +13,14 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import type { ProviderUsageLimitsReport } from "@t3tools/provider-core/server/snapshot";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@agenthub/contracts";
+import * as McpProviderSessions from "@agenthub/provider-core/server/McpProviderSessions";
+import type * as ProviderAdapter from "@agenthub/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@agenthub/provider-core/server/ProviderContinuationRequests";
+import type { ProviderUsageLimitsReport } from "@agenthub/provider-core/server/snapshot";
+import * as AdapterHarness from "@agenthub/provider-testing/adapterHarness";
+import { AgentScope } from "@agenthub/shared/AgentScope";
+import * as HostProcess from "@agenthub/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
